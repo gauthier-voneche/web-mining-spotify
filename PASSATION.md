@@ -19,7 +19,6 @@
 
 ## État du projet
 - Dataset réservé sur Moodle le 23/12. Repo prêt le 25/12.
-- Protocole fixé le 25/12. Nettoyage en cours (Gauthier). songs_clean.csv et split.csv pas encore créés.
 - Environnement : VS Code + uv. Après un Pull, lancer « uv sync » dans le terminal, puis choisir le noyau .venv.
 - Protocole fixé le 25/12. Nettoyage et découpage terminés (Gauthier) : songs_clean.csv (947 chansons) et split.csv (757 train, 190 test).
 
