@@ -3,10 +3,13 @@
 ## Décisions figées (ne pas modifier sans accord des trois)
 - Dataset : https://www.kaggle.com/datasets/nelgiriyewithana/top-spotify-songs-2023
 - Fichier : data/raw/spotify-2023.csv (lire avec encoding='latin-1')
-- Cible : streams
-- Identifiant d'entité : track_name + artist(s)_name
-- Métrique : à fixer (dossier 1_baseline)
-- Découpage train/test : à fixer (dossier 1_baseline)
+- Cible : log(streams)
+- Identifiant d'entité : entity_id (un numéro par couple track_name + artist(s)_name), dans data/processed/songs_clean.csv
+- Métrique : MAE sur log(streams), avec RMSE et R² à côté
+- Découpage train/test : 80/20 aléatoire, graine 2153, dans data/processed/split.csv. Le test n'est ouvert qu'une fois, dans 5_modele_enrichi
+- Comparaison des modèles : validation croisée sur le train, KFold(5, shuffle=True, random_state=42), moyenne et écart-type
+- Modèle : Random Forest dans un pipeline, même grille GridSearchCV pour la baseline et le modèle enrichi
+- Variables exclues : playlists et charts (inconnues avant le succès, donc fuite)
 
 ## Répartition
 - 1_baseline, 2_collecte : Gauthier
@@ -16,6 +19,7 @@
 
 ## État du projet
 - Dataset réservé sur Moodle le 23/12. Repo prêt le 25/12.
+- Protocole fixé le 25/12. Nettoyage en cours (Gauthier). songs_clean.csv et split.csv pas encore créés.
 
 ## Consignes pour le relais suivant
 - (à remplir par Gauthier à la fin de 2_collecte)
