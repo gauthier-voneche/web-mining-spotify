@@ -21,6 +21,8 @@
 - Dataset réservé sur Moodle le 23/12. Repo prêt le 25/12.
 - Environnement : VS Code + uv. Après un Pull, lancer « uv sync » dans le terminal, puis choisir le noyau .venv.
 - Protocole fixé le 25/12. Nettoyage et découpage terminés (Gauthier) : songs_clean.csv (947 chansons) et split.csv (757 train, 190 test).
+- Baseline terminée (Gauthier) : Random Forest de 200 arbres, min_samples_leaf=10, max_features=1.0. MAE 0,579 (écart-type 0,054) en validation croisée, contre 0,899 pour la médiane. Scores par bloc dans data/processed/scores_baseline.csv.
+- Grille à réutiliser telle quelle pour le modèle enrichi : min_samples_leaf 1, 5, 10, 20 et max_features 0.33, 0.5, 1.0.
 
 ## Consignes pour le relais suivant
 - (à remplir par Gauthier à la fin de 2_collecte)
