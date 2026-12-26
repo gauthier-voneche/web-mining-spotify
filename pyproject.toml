@@ -3,8 +3,17 @@ name = "web-mining-spotify"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "gensim>=4.4.0",
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "nltk>=3.10.4",
     "pandas>=3.1.2",
+    "requests>=2.34.2",
     "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+    "spacy>=3.8.21",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
 ]

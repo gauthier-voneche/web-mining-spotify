@@ -23,6 +23,7 @@
 - Protocole fixé le 25/12. Nettoyage et découpage terminés (Gauthier) : songs_clean.csv (947 chansons) et split.csv (757 train, 190 test).
 - Baseline terminée (Gauthier) : Random Forest de 200 arbres, min_samples_leaf=10, max_features=1.0. MAE 0,579 (écart-type 0,054) en validation croisée, contre 0,899 pour la médiane. Scores par bloc dans data/processed/scores_baseline.csv.
 - Grille à réutiliser telle quelle pour le modèle enrichi : min_samples_leaf 1, 5, 10, 20 et max_features 0.33, 0.5, 1.0.
+- Méthode GitHub : une branche par personne (prenom/etape), uniquement dans son dossier. Fin d'étape = PASSATION.md à jour puis pull request relue par un autre membre. Toutes les librairies sont déjà installées : ne pas faire de « uv add » sur sa branche, demander à Gauthier.
 
 ## Consignes pour le relais suivant
 - (à remplir par Gauthier à la fin de 2_collecte)
