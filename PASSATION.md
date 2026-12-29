@@ -24,6 +24,10 @@
 - Baseline terminée (Gauthier) : Random Forest de 200 arbres, min_samples_leaf=10, max_features=1.0. MAE 0,579 (écart-type 0,054) en validation croisée, contre 0,899 pour la médiane. Scores par bloc dans data/processed/scores_baseline.csv.
 - Grille à réutiliser telle quelle pour le modèle enrichi : min_samples_leaf 1, 5, 10, 20 et max_features 0.33, 0.5, 1.0.
 - Méthode GitHub : une branche par personne (prenom/etape), uniquement dans son dossier. Fin d'étape = PASSATION.md à jour puis pull request relue par un autre membre. Toutes les librairies sont déjà installées : ne pas faire de « uv add » sur sa branche, demander à Gauthier.
+- Jointure Wikipédia terminée (Gauthier) : 717 chansons sur 947 ont leur page (pages_chansons.csv), 0 erreur sur 30 contrôlées à la main.
+- Textes des chansons prêts (Gauthier) : data/processed/textes_chansons.csv, une ligne par chanson, en anglais. texte_creation est le texte principal. texte_critiques est écrit après la sortie : à tester séparément.
+- Les cases vides sont lues comme NaN : utiliser fillna(""). Ne pas utiliser la présence d'une page ni la longueur du texte comme variables, elles sont liées au succès.
+- À venir : textes des pages d'artistes d'avant la sortie, pour couvrir aussi les 230 chansons sans page, et liens entre artistes pour le graphe.
 
 ## Consignes pour le relais suivant
 - (à remplir par Gauthier à la fin de 2_collecte)
