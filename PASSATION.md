@@ -32,6 +32,9 @@
 - Liens entre artistes prêts (Gauthier) : data/processed/liens_artistes.csv (entity_id, date_version, source, cible), 12 497 lignes, soit 3351 paires différentes entre 399 artistes. source et cible sont des titres de page Wikipédia : la correspondance avec les noms du dataset est dans pages_artistes.csv. 688 chansons ont au moins un lien.
 - Limites de la collecte : certaines dates de sortie du dataset sont fausses, certaines reprises mènent à la page de la chanson originale, et les versions d'une même chanson partagent la même page.
 - Collecte terminée le 29/12.
+- Rapport : document Word partagé du groupe 6. Chacun rédige ses sections avec les styles du document (Normal, Titre 1, Titre 2, Légende), sans mise en forme à la main.
+- Budget de pages : introduction 0,5 ; données 1 ; protocole et baseline 1,5 ; collecte 2 (Gauthier) ; Text Mining 2,25 (Diego) ; Link Analysis 2 ; modèle enrichi 1,5 (Nathan) ; discussion 0,75 (les trois).
+- Usage de l'IA : chacun note ce que Claude a fait dans son étape, pour l'annexe A, et ajoute la mention en haut de ses notebooks.
 
 ## Consignes pour le relais suivant
 - Pour commencer : suivre PLAN.md, une conversation Claude par partie, ouverte avec PROMPT.md. Les règles de Claude sont dans CONTEXTE_CLAUDE.md.
