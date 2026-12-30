@@ -36,11 +36,15 @@
 - Budget de pages : introduction 0,5 ; données 1 ; protocole et baseline 1,5 ; collecte 2 (Gauthier) ; Text Mining 2,25 (Diego) ; Link Analysis 2 ; modèle enrichi 1,5 (Nathan) ; discussion 0,75 (les trois).
 - Figures du rapport : enregistrées dans figures/ par le notebook qui les produit, en 300 dpi, couleur #0F4761, 16 cm de large, police Calibri 9.
 - Usage de l'IA : chacun note ce que Claude a fait dans son étape, pour l'annexe A. Dans chaque notebook : une ligne sous le titre et un encadré en bas (modèle dans 1_baseline/1_nettoyage.ipynb).
+- Graphe des artistes terminé (Nathan) : 399 artistes et 3 351 flèches (A vers B si la page de A cite B). Description, mesures et communautés dans 4_link_analysis/analyse_gephi.md, image dans 4_link_analysis/images/graphe.png. Ce document remplace le notebook 2_mesures.ipynb prévu dans PLAN.md.
+- Variables de graphe prêtes (Nathan) : data/processed/variables_graphe.csv, 947 lignes, entity_id et 10 colonnes graphe_..., aucune case vide. Chaque chanson utilise seulement les versions de pages d'avant sa sortie. 251 chansons ont 0 partout, car aucun de leurs artistes n'était dans le graphe.
+- Apport du graphe sur le train, en validation croisée : MAE de 0,565 contre 0,579, gain moyen de 0,014 (écart-type 0,027), positif sur 4 blocs sur 5. On ne peut pas conclure. Les contrôles de présence n'apportent rien (gains de 0,000 et -0,002).
+- Contrôle des liens : 3 liens ouverts à la main sur les 20 tirés au hasard, 3 corrects.
 
 ## Consignes pour le relais suivant
 - Pour commencer : suivre PLAN.md, une conversation Claude par partie, ouverte avec PROMPT.md. Les règles de Claude sont dans CONTEXTE_CLAUDE.md.
 - Diego (3_text_mining, branche diego/text-mining) : utiliser texte_creation comme texte principal et livrer variables_texte.csv le 31/12, avant de tenter le fine-tuning.
-- Nathan (4_link_analysis, branche nathan/link-analysis) : construire le graphe avec liens_artistes.csv et livrer variables_graphe.csv le 31/12. Ensuite 5_modele_enrichi, les 2 et 3/01.
+- Nathan (5_modele_enrichi, branche nathan/modele-enrichi) : joindre variables_texte.csv et variables_graphe.csv sur entity_id, les 2 et 3/01. Ne pas utiliser les scores de Gephi comme variables : ils contiennent des liens postérieurs à la sortie.
 - Piège 1 : savoir seulement qu'une page existe fait déjà gagner 0,018 de MAE (0,579 à 0,561 ; RMSE 0,724 ; R² 0,559). Le calcul est en 2.8 de 2_collecte/2_textes_chansons.ipynb. Toujours comparer à ce contrôle avant de dire que le texte ou le graphe aide.
 - Piège 2 : un lien daté d'après la sortie d'une chanson ne doit pas servir à calculer les variables de cette chanson.
 - Piège 3 : garder l'ordre des lignes de songs_clean.csv, sinon les 5 blocs changent et la comparaison n'est plus valable.
