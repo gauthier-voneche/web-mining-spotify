@@ -41,7 +41,7 @@
 - Pour commencer : suivre PLAN.md, une conversation Claude par partie, ouverte avec PROMPT.md. Les règles de Claude sont dans CONTEXTE_CLAUDE.md.
 - Diego (3_text_mining, branche diego/text-mining) : utiliser texte_creation comme texte principal et livrer variables_texte.csv le 31/12, avant de tenter le fine-tuning.
 - Nathan (4_link_analysis, branche nathan/link-analysis) : construire le graphe avec liens_artistes.csv et livrer variables_graphe.csv le 31/12. Ensuite 5_modele_enrichi, les 2 et 3/01.
-- Piège 1 : savoir seulement qu'une page existe fait déjà gagner 0,018 de MAE (0,579 à 0,561). Toujours comparer à ce contrôle avant de dire que le texte ou le graphe aide.
+- Piège 1 : savoir seulement qu'une page existe fait déjà gagner 0,018 de MAE (0,579 à 0,561 ; RMSE 0,724 ; R² 0,559). Le calcul est en 2.8 de 2_collecte/2_textes_chansons.ipynb. Toujours comparer à ce contrôle avant de dire que le texte ou le graphe aide.
 - Piège 2 : un lien daté d'après la sortie d'une chanson ne doit pas servir à calculer les variables de cette chanson.
 - Piège 3 : garder l'ordre des lignes de songs_clean.csv, sinon les 5 blocs changent et la comparaison n'est plus valable.
 - Librairie manquante : ne pas faire de « uv add », demander à Gauthier.
