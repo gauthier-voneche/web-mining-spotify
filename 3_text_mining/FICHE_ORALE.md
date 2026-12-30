@@ -23,3 +23,19 @@
 **Pourquoi calculer les seuils sur le train ?** Un seuil calculé avec le test utiliserait une information qu'on n'est pas censé avoir.
 
 **Votre filtre est-il parfait ?** Non, c'est une liste de mots. Et l'existence d'une page reste liée au succès : on compare donc toujours au contrôle de présence.
+
+## 2. TF-IDF
+
+- `ColumnTransformer` : prépare chaque groupe de colonnes à sa façon, puis les réunit.
+- `TfidfVectorizer` : un poids par mot, élevé s'il est fréquent dans le texte et rare ailleurs.
+- `sublinear_tf=True` : remplace le nombre de répétitions par 1 + son logarithme, pour limiter l'effet des répétitions.
+- `TruncatedSVD` : résume des milliers de colonnes en quelques dizaines (méthode LSA).
+- `Pipeline` + `cross_val_score` : tout est réappris dans chaque bloc, sans voir le bloc évalué.
+
+**Pourquoi ne pas calculer TF-IDF une fois pour tout le train ?** Le vocabulaire et les poids IDF auraient vu le bloc évalué. Le score serait un peu trop optimiste.
+
+**Pourquoi TruncatedSVD et pas PCA ?** La matrice TF-IDF est presque remplie de zéros. TruncatedSVD la traite sans la centrer, donc sans la remplir.
+
+**Pourquoi un contrôle de présence et de longueur ?** Une chanson célèbre a plus souvent une page, et une page plus longue. Ces deux signaux aident déjà le modèle sans lire un mot. Le contenu du texte n'est utile que s'il fait mieux.
+
+**Comment juger un gain ?** On compare l'erreur sur les mêmes 5 blocs. Si le gain moyen ne dépasse pas son écart-type, on ne peut pas conclure.
