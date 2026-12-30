@@ -34,7 +34,7 @@
 - Collecte terminée le 29/12.
 - Rapport : document Word partagé du groupe 6. Chacun rédige ses sections avec les styles du document (Normal, Titre 1, Titre 2, Légende), sans mise en forme à la main.
 - Budget de pages : introduction 0,5 ; données 1 ; protocole et baseline 1,5 ; collecte 2 (Gauthier) ; Text Mining 2,25 (Diego) ; Link Analysis 2 ; modèle enrichi 1,5 (Nathan) ; discussion 0,75 (les trois).
-- Usage de l'IA : chacun note ce que Claude a fait dans son étape, pour l'annexe A, et ajoute la mention en haut de ses notebooks.
+- Usage de l'IA : chacun note ce que Claude a fait dans son étape, pour l'annexe A. Dans chaque notebook : une ligne sous le titre et un encadré en bas (modèle dans 1_baseline/1_nettoyage.ipynb).
 
 ## Consignes pour le relais suivant
 - Pour commencer : suivre PLAN.md, une conversation Claude par partie, ouverte avec PROMPT.md. Les règles de Claude sont dans CONTEXTE_CLAUDE.md.
