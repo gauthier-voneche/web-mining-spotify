@@ -165,6 +165,7 @@ Tant que `liens_artistes.csv` n'est pas sur `main`, commencer par l'installation
 
 # Les trois : rapport et remise
 
-- Chacun écrit le brouillon de sa section dès que son étape est finie, à partir de ses constats.
-- 4/01 : assemblage et relecture (12 pages au maximum, hors annexes). README qui permet de tout reproduire.
-- 5/01 : PDF final, remise visée avant 18 h (limite : 21 h).
+- Sections 1 à 4 et annexes A, B et C : écrites le 31/12 (Gauthier).
+- Sections 5 à 7 : chacun rédige la sienne dans le Word dès que son étape est finie, à partir de ses constats. Consignes dans la partie « Rapport » de PASSATION.md.
+- 4/01 : section 8 à trois, assemblage et relecture (12 pages au maximum, hors annexes). README qui permet de tout reproduire.
+- 5/01 : PDF final `rapport_MLSMM2153_group_6`, remise visée avant 18 h (limite : 21 h).

@@ -36,12 +36,56 @@
 - Budget de pages : introduction 0,5 ; données 1 ; protocole et baseline 1,5 ; collecte 2 (Gauthier) ; Text Mining 2,25 (Diego) ; Link Analysis 2 ; modèle enrichi 1,5 (Nathan) ; discussion 0,75 (les trois).
 - Figures du rapport : enregistrées dans figures/ par le notebook qui les produit, en 300 dpi, couleur #0F4761, 16 cm de large, police Calibri 9.
 - Usage de l'IA : chacun note ce que Claude a fait dans son étape, pour l'annexe A. Dans chaque notebook : une ligne sous le titre et un encadré en bas (modèle dans 1_baseline/1_nettoyage.ipynb).
+- Graphe des artistes terminé (Nathan) : 399 artistes et 3 351 flèches (A vers B si la page de A cite B). Description, mesures et communautés dans 4_link_analysis/analyse_gephi.md, image dans 4_link_analysis/images/graphe.png. Ce document remplace le notebook 2_mesures.ipynb prévu dans PLAN.md.
+- Variables de graphe prêtes (Nathan) : data/processed/variables_graphe.csv, 947 lignes, entity_id et 10 colonnes graphe_..., aucune case vide. Chaque chanson utilise seulement les versions de pages d'avant sa sortie. 251 chansons ont 0 partout, car aucun de leurs artistes n'était dans le graphe.
+- Apport du graphe sur le train, en validation croisée : MAE de 0,565 contre 0,579, gain moyen de 0,014 (écart-type 0,027), positif sur 4 blocs sur 5. On ne peut pas conclure. Les deux contrôles sur les artistes (avoir une page, être dans le graphe) n'apportent rien (gains de 0,000 et -0,002). Le graphe ne fait pas mieux que le contrôle « page de la chanson » (0,561).
+- Contrôle des liens : 20 liens tirés au hasard et ouverts à la main, 20 corrects.
 
 ## Consignes pour le relais suivant
 - Pour commencer : suivre PLAN.md, une conversation Claude par partie, ouverte avec PROMPT.md. Les règles de Claude sont dans CONTEXTE_CLAUDE.md.
 - Diego (3_text_mining, branche diego/text-mining) : utiliser texte_creation comme texte principal et livrer variables_texte.csv le 31/12, avant de tenter le fine-tuning.
-- Nathan (4_link_analysis, branche nathan/link-analysis) : construire le graphe avec liens_artistes.csv et livrer variables_graphe.csv le 31/12. Ensuite 5_modele_enrichi, les 2 et 3/01.
-- Piège 1 : savoir seulement qu'une page existe fait déjà gagner 0,018 de MAE (0,579 à 0,561). Toujours comparer à ce contrôle avant de dire que le texte ou le graphe aide.
+- Nathan (5_modele_enrichi, branche nathan/modele-enrichi) : joindre variables_texte.csv et variables_graphe.csv sur entity_id, les 2 et 3/01. Ne pas utiliser les scores de Gephi comme variables : ils contiennent des liens postérieurs à la sortie.
+- Piège 1 : savoir seulement qu'une page existe fait déjà gagner 0,018 de MAE (0,579 à 0,561 ; RMSE 0,724 ; R² 0,559). Le calcul est en 2.8 de 2_collecte/2_textes_chansons.ipynb. Toujours comparer à ce contrôle avant de dire que le texte ou le graphe aide.
 - Piège 2 : un lien daté d'après la sortie d'une chanson ne doit pas servir à calculer les variables de cette chanson.
 - Piège 3 : garder l'ordre des lignes de songs_clean.csv, sinon les 5 blocs changent et la comparaison n'est plus valable.
 - Librairie manquante : ne pas faire de « uv add », demander à Gauthier.
+
+
+## Rapport : consignes pour les sections 5 à 8
+Les sections 1 à 4 et les annexes A, B et C sont écrites dans le Word (Gauthier, 31/12). Il reste la section 5 (Diego), les sections 6 et 7 (Nathan) et la section 8 (les trois). Pour commencer : prompt 4 de PROMPT.md.
+
+### Contenu attendu (les sous-titres sont une proposition)
+- **5. Text Mining, 2,25 pages (Diego)**
+  - 5.1 Corpus : taille, provenance, critères de sélection, qualité. La collecte est décrite en section 4 : y renvoyer sans la répéter.
+  - 5.2 Prétraitement : nettoyage, tokenisation, lemmatisation, mots vides, termes rares ou fréquents. Justifier chaque choix et chaque seuil.
+  - 5.3 Représentations : TF-IDF, Doc2Vec et BERT, avec leurs réglages (et le fine-tuning s'il est fait).
+  - 5.4 Résultats : un tableau avec la baseline (0,579), le contrôle de présence (0,561), le contrôle de longueur et les représentations, puis celle qui est retenue et pourquoi.
+- **6. Link Analysis, 2 pages (Nathan)**
+  - 6.1 Définition du graphe : nœuds, flèches, origine des liens, rattachement aux chansons.
+  - 6.2 Mesures : degré, plus courts chemins, intermédiarité, PageRank, et ce que chacune apporte ici.
+  - 6.3 Visualisation : l'image Gephi, lisible une fois imprimée, et ce qu'on y voit.
+  - 6.4 Variables du modèle : passage des artistes à la chanson, liens postérieurs à la sortie écartés, apport du graphe seul.
+- **7. Modèle enrichi et résultats, 1,5 page (Nathan)**
+  - 7.1 Comparaison : même algorithme, même partition, même métrique, même grille. Seules les variables changent.
+  - 7.2 Apport de chaque source : un tableau avec baseline, + texte, + graphe, + les deux et le contrôle de présence, avec le gain moyen et son écart-type sur les 5 blocs.
+  - 7.3 Évaluation sur le test : baseline et modèle enrichi, une seule fois.
+  - 7.4 Variables importantes et erreurs du modèle.
+- **8. Discussion et conclusion, 0,75 page (les trois)** : réponse à la question de recherche, limites, suites possibles.
+
+### Règles de fond
+- Justifier chaque choix de méthode en une phrase. Chaque chiffre vient d'un notebook du repo.
+- Comparer tout gain à la baseline et au contrôle de présence. Si le gain est plus petit que son écart-type, écrire « on ne peut pas conclure ». Un enrichissement sans gain reste un résultat valable.
+- Garder les mots des sections 1 à 4 : chanson, jeu de données, train, test, blocs, baseline, modèle enrichi. Écrire avec « nous », au présent, en phrases courtes.
+- Le rapport doit se lire sans les annexes. Respecter son nombre de pages : avec la page de garde, on arrive juste à 12.
+
+### Mise en page
+- Texte en style Normal. Titre 1 pour la section, Titre 2 pour 5.1, 5.2, etc. Pas de saut de page entre les sections, pas de phrase en gras en début de paragraphe.
+- Tableaux : Calibri 9, à gauche, 0 pt après, de marge à marge, mêmes couleurs que le tableau 3. Légende au-dessus.
+- Figures : de marge à marge, dans leur propre paragraphe. Légende en dessous.
+- Légendes en style Légende : « Tableau 4. … », « Figure 3. … ». Les numéros continuent après le tableau 3 et la figure 2, dans l'ordre du document. Citer chaque tableau et chaque figure dans le texte.
+- Nombres à la française (0,579), 3 décimales pour les scores.
+
+### Annexes
+- Annexe A (usage de l'IA) : Diego remplit la ligne « Text Mining » du tableau A1, Nathan les lignes « Link Analysis » et « Modèle enrichi ». À gauche, ce que Claude a produit. À droite, ce qu'on a choisi, exécuté, vérifié, modifié ou refusé. N'écrire que ce qui est vrai.
+- Relire A.1 et A.3 à A.5, écrites au nom des trois. A.1 dit qu'aucun autre outil d'IA que Claude n'a été utilisé : corriger si ce n'est pas le cas.
+- Facultatif : annexe D (Diego, réglages et mots du Text Mining) et annexe E (Nathan, graphe Gephi en grand format).

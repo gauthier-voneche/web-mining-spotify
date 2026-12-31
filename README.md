@@ -18,7 +18,7 @@ Ouvrir ensuite le dossier dans VS Code et choisir le noyau `.venv` pour les note
 
 ## Reproduire les analyses
 
-Exécuter les notebooks dans cet ordre, chacun de haut en bas.
+Exécuter les notebooks dans cet ordre, chacun de haut en bas. Les figures 1 et 2 du rapport sont produites à la fin des notebooks 1 et 5, dans `figures/`.
 
 | Ordre | Notebook | Ce qu'il fait | Fichiers produits dans `data/processed/` |
 | --- | --- | --- | --- |
