@@ -38,8 +38,8 @@
 - Usage de l'IA : chacun note ce que Claude a fait dans son étape, pour l'annexe A. Dans chaque notebook : une ligne sous le titre et un encadré en bas (modèle dans 1_baseline/1_nettoyage.ipynb).
 - Graphe des artistes terminé (Nathan) : 399 artistes et 3 351 flèches (A vers B si la page de A cite B). Description, mesures et communautés dans 4_link_analysis/analyse_gephi.md, image dans 4_link_analysis/images/graphe.png. Ce document remplace le notebook 2_mesures.ipynb prévu dans PLAN.md.
 - Variables de graphe prêtes (Nathan) : data/processed/variables_graphe.csv, 947 lignes, entity_id et 10 colonnes graphe_..., aucune case vide. Chaque chanson utilise seulement les versions de pages d'avant sa sortie. 251 chansons ont 0 partout, car aucun de leurs artistes n'était dans le graphe.
-- Apport du graphe sur le train, en validation croisée : MAE de 0,565 contre 0,579, gain moyen de 0,014 (écart-type 0,027), positif sur 4 blocs sur 5. On ne peut pas conclure. Les contrôles de présence n'apportent rien (gains de 0,000 et -0,002).
-- Contrôle des liens : 3 liens ouverts à la main sur les 20 tirés au hasard, 3 corrects.
+- Apport du graphe sur le train, en validation croisée : MAE de 0,565 contre 0,579, gain moyen de 0,014 (écart-type 0,027), positif sur 4 blocs sur 5. On ne peut pas conclure. Les deux contrôles sur les artistes (avoir une page, être dans le graphe) n'apportent rien (gains de 0,000 et -0,002). Le graphe ne fait pas mieux que le contrôle « page de la chanson » (0,561).
+- Contrôle des liens : 20 liens tirés au hasard et ouverts à la main, 20 corrects.
 
 ## Consignes pour le relais suivant
 - Pour commencer : suivre PLAN.md, une conversation Claude par partie, ouverte avec PROMPT.md. Les règles de Claude sont dans CONTEXTE_CLAUDE.md.
