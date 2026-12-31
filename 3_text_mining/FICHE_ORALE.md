@@ -39,3 +39,18 @@
 **Pourquoi un contrôle de présence et de longueur ?** Une chanson célèbre a plus souvent une page, et une page plus longue. Ces deux signaux aident déjà le modèle sans lire un mot. Le contenu du texte n'est utile que s'il fait mieux.
 
 **Comment juger un gain ?** On compare l'erreur sur les mêmes 5 blocs. Si le gain moyen ne dépasse pas son écart-type, on ne peut pas conclure.
+
+
+## 3. Doc2Vec
+
+- `TaggedDocument` : une liste de mots et le numéro de son document.
+- `Doc2Vec(dm=0)` : version DBOW, qui devine les mots d'un texte à partir de son vecteur, sans l'ordre des mots.
+- `infer_vector` : calcule le vecteur d'un texte sans modifier le modèle.
+- `most_similar` : textes les plus proches selon la similarité cosinus.
+- `BaseEstimator`, `TransformerMixin` : permettent d'utiliser notre classe dans un pipeline scikit-learn.
+
+**Quelle différence avec TF-IDF ?** TF-IDF a une colonne par mot et ignore les synonymes. Doc2Vec apprend un vecteur court où des textes aux mots proches sont voisins, mais ses colonnes ne se lisent pas.
+
+**Quelle est sa limite ici ?** Le corpus est petit : quelques centaines de textes. Le résultat change avec la graine, donc une partie de l'écart entre deux modèles est du hasard.
+
+**Pourquoi inférer aussi les vecteurs des chansons d'entraînement ?** Pour que toutes les chansons soient traitées de la même façon, vues ou non.
