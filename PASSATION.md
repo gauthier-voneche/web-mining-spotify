@@ -45,3 +45,43 @@
 - Piège 2 : un lien daté d'après la sortie d'une chanson ne doit pas servir à calculer les variables de cette chanson.
 - Piège 3 : garder l'ordre des lignes de songs_clean.csv, sinon les 5 blocs changent et la comparaison n'est plus valable.
 - Librairie manquante : ne pas faire de « uv add », demander à Gauthier.
+
+
+## Rapport : consignes pour les sections 5 à 8
+Les sections 1 à 4 et les annexes A, B et C sont écrites dans le Word (Gauthier, 31/12). Il reste la section 5 (Diego), les sections 6 et 7 (Nathan) et la section 8 (les trois). Pour commencer : prompt 4 de PROMPT.md.
+
+### Contenu attendu (les sous-titres sont une proposition)
+- **5. Text Mining, 2,25 pages (Diego)**
+  - 5.1 Corpus : taille, provenance, critères de sélection, qualité. La collecte est décrite en section 4 : y renvoyer sans la répéter.
+  - 5.2 Prétraitement : nettoyage, tokenisation, lemmatisation, mots vides, termes rares ou fréquents. Justifier chaque choix et chaque seuil.
+  - 5.3 Représentations : TF-IDF, Doc2Vec et BERT, avec leurs réglages (et le fine-tuning s'il est fait).
+  - 5.4 Résultats : un tableau avec la baseline (0,579), le contrôle de présence (0,561), le contrôle de longueur et les représentations, puis celle qui est retenue et pourquoi.
+- **6. Link Analysis, 2 pages (Nathan)**
+  - 6.1 Définition du graphe : nœuds, flèches, origine des liens, rattachement aux chansons.
+  - 6.2 Mesures : degré, plus courts chemins, intermédiarité, PageRank, et ce que chacune apporte ici.
+  - 6.3 Visualisation : l'image Gephi, lisible une fois imprimée, et ce qu'on y voit.
+  - 6.4 Variables du modèle : passage des artistes à la chanson, liens postérieurs à la sortie écartés, apport du graphe seul.
+- **7. Modèle enrichi et résultats, 1,5 page (Nathan)**
+  - 7.1 Comparaison : même algorithme, même partition, même métrique, même grille. Seules les variables changent.
+  - 7.2 Apport de chaque source : un tableau avec baseline, + texte, + graphe, + les deux et le contrôle de présence, avec le gain moyen et son écart-type sur les 5 blocs.
+  - 7.3 Évaluation sur le test : baseline et modèle enrichi, une seule fois.
+  - 7.4 Variables importantes et erreurs du modèle.
+- **8. Discussion et conclusion, 0,75 page (les trois)** : réponse à la question de recherche, limites, suites possibles.
+
+### Règles de fond
+- Justifier chaque choix de méthode en une phrase. Chaque chiffre vient d'un notebook du repo.
+- Comparer tout gain à la baseline et au contrôle de présence. Si le gain est plus petit que son écart-type, écrire « on ne peut pas conclure ». Un enrichissement sans gain reste un résultat valable.
+- Garder les mots des sections 1 à 4 : chanson, jeu de données, train, test, blocs, baseline, modèle enrichi. Écrire avec « nous », au présent, en phrases courtes.
+- Le rapport doit se lire sans les annexes. Respecter son nombre de pages : avec la page de garde, on arrive juste à 12.
+
+### Mise en page
+- Texte en style Normal. Titre 1 pour la section, Titre 2 pour 5.1, 5.2, etc. Pas de saut de page entre les sections, pas de phrase en gras en début de paragraphe.
+- Tableaux : Calibri 9, à gauche, 0 pt après, de marge à marge, mêmes couleurs que le tableau 3. Légende au-dessus.
+- Figures : de marge à marge, dans leur propre paragraphe. Légende en dessous.
+- Légendes en style Légende : « Tableau 4. … », « Figure 3. … ». Les numéros continuent après le tableau 3 et la figure 2, dans l'ordre du document. Citer chaque tableau et chaque figure dans le texte.
+- Nombres à la française (0,579), 3 décimales pour les scores.
+
+### Annexes
+- Annexe A (usage de l'IA) : Diego remplit la ligne « Text Mining » du tableau A1, Nathan les lignes « Link Analysis » et « Modèle enrichi ». À gauche, ce que Claude a produit. À droite, ce qu'on a choisi, exécuté, vérifié, modifié ou refusé. N'écrire que ce qui est vrai.
+- Relire A.1 et A.3 à A.5, écrites au nom des trois. A.1 dit qu'aucun autre outil d'IA que Claude n'a été utilisé : corriger si ce n'est pas le cas.
+- Facultatif : annexe D (Diego, réglages et mots du Text Mining) et annexe E (Nathan, graphe Gephi en grand format).
