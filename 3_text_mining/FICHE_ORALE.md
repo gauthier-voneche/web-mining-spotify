@@ -54,3 +54,21 @@
 **Quelle est sa limite ici ?** Le corpus est petit : quelques centaines de textes. Le résultat change avec la graine, donc une partie de l'écart entre deux modèles est du hasard.
 
 **Pourquoi inférer aussi les vecteurs des chansons d'entraînement ?** Pour que toutes les chansons soient traitées de la même façon, vues ou non.
+
+
+## 4. BERT figé
+
+- `SentenceTransformer("all-MiniLM-L6-v2")` : petit modèle de la famille BERT, déjà entraîné, qui donne 384 nombres par texte.
+- `encode` : calcule le vecteur d'un texte, sans modifier le modèle.
+- Token : morceau de mot. Le modèle lit 256 tokens au maximum.
+- `decouper` : coupe un texte en morceaux de 150 mots, pour ne pas perdre la fin des longs textes. On fait ensuite la moyenne des vecteurs.
+- `PCA` : résume les 384 colonnes en quelques colonnes, dans le pipeline.
+
+**Pourquoi le texte brut ?** BERT a appris sur de vraies phrases. La grammaire et les petits mots l'aident à comprendre le contexte.
+
+**Pourquoi encoder aussi le test n'est pas une fuite ?** Le modèle est figé : il n'apprend rien de nos textes et ne voit jamais les streams. La PCA, elle, apprend, donc elle est calculée dans chaque bloc.
+
+**Pourquoi BERT ne gagne-t-il pas largement ?** Le corpus est petit, et une moyenne de morceaux efface une partie des détails. Un modèle plus complexe n'est pas forcément meilleur sur peu de données.
+
+**Pourquoi tester les critiques à part ?** Elles sont écrites après la sortie. Elles n'existent pas au moment de prédire.
+
