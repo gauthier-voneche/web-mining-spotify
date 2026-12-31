@@ -72,3 +72,14 @@
 
 **Pourquoi tester les critiques à part ?** Elles sont écrites après la sortie. Elles n'existent pas au moment de prédire.
 
+## 5. Table des variables de texte
+
+- `fit` : apprend le vocabulaire, les poids et le résumé, sur le train seulement.
+- `transform` : applique ce qui a été appris à toutes les chansons.
+- `components_` : le poids de chaque mot dans chaque colonne de la SVD.
+
+**Pourquoi TF-IDF et pas BERT ?** Il a l'erreur la plus basse en validation croisée (0,525 contre 0,532), il est simple et ses colonnes peuvent être reliées à des mots. L'écart est petit : nous ne disons pas que TF-IDF est meilleur en général.
+
+**Pourquoi ne pas choisir avec le test ?** Le test doit rester une vraie surprise. S'il servait à choisir, son score serait trop optimiste.
+
+**Que reçoit une chanson sans texte ?** Zéro dans les 20 colonnes. Le modèle peut donc deviner qu'elle n'a pas de texte, d'où l'intérêt de comparer aux contrôles de présence et de longueur.
