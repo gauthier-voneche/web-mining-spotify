@@ -68,7 +68,7 @@ Les sections 1 à 4 et les annexes A, B et C sont écrites dans le Word (Gauthie
   - 5.4 Résultats : un tableau avec la baseline (0,579), le contrôle de présence (0,561), le contrôle de longueur et les représentations, puis celle qui est retenue et pourquoi.
 - **6. Link Analysis, 2 pages (Nathan)**
   - 6.1 Définition du graphe : nœuds, flèches, origine des liens, rattachement aux chansons.
-  - 6.2 Mesures : degré, plus - Couverture des textests chemins, intermédiarité, PageRank, et ce que chacune apporte ici.
+  - 6.2 Mesures : degré, plus courts chemins, intermédiarité, PageRank, et ce que chacune apporte ici.
   - 6.3 Visualisation : l'image Gephi, lisible une fois imprimée, et ce qu'on y voit.
   - 6.4 Variables du modèle : passage des artistes à la chanson, liens postérieurs à la sortie écartés, apport du graphe seul.
 - **7. Modèle enrichi et résultats, 1,5 page (Nathan)**
