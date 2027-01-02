@@ -29,6 +29,12 @@
 - Les cases vides sont lues comme NaN : utiliser fillna(""). Ne pas utiliser la présence d'une page ni la longueur du texte comme variables, elles sont liées au succès.
 - Textes des artistes prêts (Gauthier) : data/processed/textes_artistes.csv (entity_id, texte_artistes), une ligne par chanson. C'est l'introduction Wikipédia de chaque artiste, dans la version en ligne avant la sortie. 749 chansons en ont un. Les succès passés de l'artiste y sont permis, car ils étaient connus avant la sortie.
 - Couverture des textes : 598 chansons ont les deux textes, 119 seulement celui de la chanson, 151 seulement celui des artistes, 79 aucun.
+- Text mining terminé (Diego) : prétraitement, TF-IDF, Doc2Vec et BERT figé dans 3_text_mining. Scores par bloc dans data/processed/scores_texte.csv.
+- Variables de texte prêtes (Diego) : data/processed/variables_texte.csv, 947 lignes, entity_id et 20 colonnes texte_1 à texte_20, aucune case vide. TF-IDF résumé en 20 colonnes, ajusté sur le train seulement. 79 chansons sans texte ont 0 partout.
+- Apport du texte sur le train, en validation croisée : MAE de 0,525 contre 0,579, gain moyen de 0,054 (écart-type 0,041).
+- Contrôle de longueur (Diego) : ajouter seulement le nombre de mots des textes donne déjà 0,539. Le gain du texte sur ce contrôle est de 0,013 (écart-type 0,017) : on ne peut pas conclure que le contenu des mots aide. À afficher à côté du contrôle de présence dans 5_modele_enrichi, sans l'utiliser comme variable.
+- Limite du masquage : le nom de scène et le titre sont masqués, mais certains indices restent (vrai nom de l'artiste, titres d'albums). Le texte peut donc encore reconnaître un artiste.
+- texte_critiques testé à part : aucun gain (MAE de 0,571 seul, 0,526 avec le texte principal).
 - Liens entre artistes prêts (Gauthier) : data/processed/liens_artistes.csv (entity_id, date_version, source, cible), 12 497 lignes, soit 3351 paires différentes entre 399 artistes. source et cible sont des titres de page Wikipédia : la correspondance avec les noms du dataset est dans pages_artistes.csv. 688 chansons ont au moins un lien.
 - Limites de la collecte : certaines dates de sortie du dataset sont fausses, certaines reprises mènent à la page de la chanson originale, et les versions d'une même chanson partagent la même page.
 - Collecte terminée le 29/12.
